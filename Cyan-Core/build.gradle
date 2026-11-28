@@ -37,9 +37,9 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:13.0'
     compileOnly "androidx.annotation:annotation:1.6.0"
 
-    compileOnly 'org.firstinspires.ftc:RobotCore:11.0.0'
-    compileOnly 'org.firstinspires.ftc:Hardware:11.0.0'
-    compileOnly 'org.firstinspires.ftc:FtcCommon:11.0.0'
+    compileOnly 'org.firstinspires.ftc:RobotCore:12.0.0'
+    compileOnly 'org.firstinspires.ftc:Hardware:12.0.0'
+    compileOnly 'org.firstinspires.ftc:FtcCommon:12.0.0'
     compileOnly 'org.reflections:reflections:0.10.2'
 }
 afterEvaluate {
