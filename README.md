@@ -58,7 +58,7 @@ Its mission is to make advanced autonomous movement *approachable* for rookie te
 2. **Add Cyan-FTC to `TeamCode/build.gradle`:**
    ```gradle
    dependencies {
-       implementation "com.github.bouyio:Cyan-FTC:1.5"
+       implementation "com.github.bouyio:Cyan-FTC:1.5.1"
    }
    ```
 
@@ -160,6 +160,9 @@ rightBackMotor.setPower(motor[3]);
 
 ### ⚠️ Compatibility Changes in v1.5
 - Made `debug` method protected in all non-legacy localization systems. Please use the new `log` method.
+
+### 🔄 Changes in v1.5.1
+- Fixed `PinPointLocalized` not accepting heading offsets.
 
 ---
 
