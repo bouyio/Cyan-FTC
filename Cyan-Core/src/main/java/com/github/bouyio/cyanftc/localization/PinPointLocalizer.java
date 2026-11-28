@@ -4,7 +4,6 @@ import com.github.bouyio.cyancore.geomery.Pose2D;
 import com.github.bouyio.cyancore.geomery.SmartPoint;
 import com.github.bouyio.cyancore.localization.PositionProvider;
 import com.github.bouyio.cyancore.util.Distance;
-import com.github.bouyio.cyancore.util.MathUtil;
 import com.github.bouyio.cyanftc.util.RcToCyanDistanceUnit;
 import com.github.bouyio.cyanftc.util.RcToCyanPose;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
@@ -21,8 +20,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class PinPointLocalizer implements PositionProvider {
 
     private Pose2D pose;
-    private final SmartPoint startingPosition;
-    private final double thetaOffset;
 
     private final Distance.DistanceUnit unitOfMeasurement;
 
@@ -41,14 +38,15 @@ public class PinPointLocalizer implements PositionProvider {
     ) {
         this.pinpointDriver = pinpointDriver;
         this.pinpointDriver.setHeading(initialHeading, AngleUnit.DEGREES);
-        startingPosition = initialPosition;
         unitOfMeasurement = initialPosition.getUnitOfMeasurement();
         pose = new Pose2D(
                 initialPosition.getX().getRawValue(),
                 initialPosition.getY().getRawValue(),
                 Math.toRadians(initialHeading)
         );
-        thetaOffset = initialHeading;
+
+        this.pinpointDriver.setPosition(RcToCyanPose.toRc(pose, initialPosition.getUnitOfMeasurement()));
+
     }
 
     // HELP, I AM STUCK IN SCHOOL DUE EXTREME SNOWFALL
@@ -124,13 +122,11 @@ public class PinPointLocalizer implements PositionProvider {
     public void update() {
         pinpointDriver.update();
         //? WHY IS THE GOBILDA PINPOINT SO HARD TO WORK WITH
-        Pose2D translatedPose = new Pose2D(
-                pinpointDriver.getPosX(RcToCyanDistanceUnit.toRC(unitOfMeasurement)) + startingPosition.getX().getRawValue(),
-                pinpointDriver.getPosY(RcToCyanDistanceUnit.toRC(unitOfMeasurement)) + startingPosition.getY().getRawValue(),
-                Math.toRadians(MathUtil.shiftAngle(pinpointDriver.getHeading(AngleUnit.DEGREES), thetaOffset))
-        );
 
-        pinpointDriver.setPosition(RcToCyanPose.toRc(translatedPose, unitOfMeasurement));
-        pose = RcToCyanPose.toCyan(pinpointDriver.getPosition(), unitOfMeasurement);
+        pose = new Pose2D(
+                pinpointDriver.getPosX(RcToCyanDistanceUnit.toRC(unitOfMeasurement)),
+                pinpointDriver.getPosY(RcToCyanDistanceUnit.toRC(unitOfMeasurement)),
+                pinpointDriver.getHeading(AngleUnit.RADIANS)
+        );
     }
 }
